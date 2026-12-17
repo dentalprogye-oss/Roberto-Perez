@@ -1,0 +1,76 @@
+/* Sistema de tokens · Roberto Pérez (Black & Gold Editorial + Light Mode) */
+:root {
+  color-scheme: dark;
+  --bg: #0A0B0E;
+  --surface: #121419;
+  --surface-2: #1C1F26;
+  --surface-card: #14171D;
+  --surface-contrast: #F5F3EE;
+  --ink-contrast: #111317;
+  --ink-contrast-muted: #3A3D45;
+
+  --ink: #F5F3EE;
+  --ink-muted: #D1CBC0;
+  --accent: #D2AE63;
+  --accent-bright: #E4C37A;
+  --accent-2: #A9894D;
+  --accent-ink: #0A0B0E;
+
+  --border-subtle: rgba(245, 243, 238, 0.14);
+  --border-accent: rgba(210, 174, 99, 0.45);
+  --hero-scrim-start: rgba(10, 11, 14, 0.90);
+  --hero-scrim-mid: rgba(10, 11, 14, 0.56);
+  --hero-scrim-end: rgba(10, 11, 14, 0.88);
+  --stage-glow: rgba(210, 174, 99, 0.22);
+
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --fs-display: clamp(3.15rem, 5.4vw, 5.15rem);
+  --fs-h2: clamp(2rem, 3.4vw, 3rem);
+  --fs-h3: 1.45rem;
+  --fs-lead: 1.2rem;
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+
+  --lh-tight: 0.98;
+  --lh-heading: 1.1;
+  --lh-body: 1.58;
+  --tracking-display: -0.02em;
+  --tracking-heading: -0.015em;
+
+  --container: 1320px;
+  --gutter: clamp(1.25rem, 3.5vw, 3rem);
+  --section-pad: clamp(4rem, 7vw, 6.5rem);
+  --radius: 4px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-med: 340ms;
+  --dur-slow: 650ms;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F5F3EE;
+  --surface: #EAE5DB;
+  --surface-2: #DFD8CA;
+  --surface-card: #EFECE4;
+  --surface-contrast: #141619;
+  --ink-contrast: #F5F3EE;
+  --ink-contrast-muted: #D1CBC0;
+
+  --ink: #111317;
+  --ink-muted: #3A3D45;
+  --accent: #D2AE63;
+  --accent-bright: #DFBE76;
+  --accent-2: #8F6F36;
+  --accent-ink: #111317;
+
+  --border-subtle: rgba(17, 19, 23, 0.14);
+  --border-accent: rgba(143, 111, 54, 0.55);
+  --hero-scrim-start: rgba(245, 243, 238, 0.92);
+  --hero-scrim-mid: rgba(245, 243, 238, 0.68);
+  --hero-scrim-end: rgba(245, 243, 238, 0.92);
+  --stage-glow: rgba(210, 174, 99, 0.28);
+}

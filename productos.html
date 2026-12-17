@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de Libros y Audios · Roberto Pérez</title>
+  <meta name="description" content="Catálogo oficial de libros, series en audio y programas de formación de Roberto Pérez para profesionales y líderes de Network Marketing.">
+  <meta name="theme-color" content="#0A0B0E">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('rp-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="index.html">
+        <span class="brand-name">ROBERTO PÉREZ</span>
+        <svg class="brand-swash" viewBox="0 0 120 10" fill="none" aria-hidden="true">
+          <path d="M2 7.5C38 2 78 2 118 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegación principal">
+        <a href="index.html#inicio">Inicio</a>
+        <a href="index.html#dimensiones">Conferencias</a>
+        <a href="index.html#asesoria">Asesoría empresarial</a>
+        <a href="productos.html" aria-current="page">Productos</a>
+        <a href="index.html#testimonios">Testimonios</a>
+        <a href="index.html#historia">Sobre mí</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+
+      <div class="header-controls">
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Cambiar entre tema oscuro y claro" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"></circle>
+            <path d="M12 2.5v2.5M12 19v2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2.5 12H5M19 12h2.5M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path>
+          </svg>
+          <span id="theme-label">Claro</span>
+        </button>
+
+        <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menú de navegación">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav aria-label="Menú móvil">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html#inicio">Inicio</a></li>
+          <li><a href="index.html#dimensiones">Conferencias</a></li>
+          <li><a href="index.html#asesoria">Asesoría empresarial</a></li>
+          <li><a href="productos.html">Productos y catálogo</a></li>
+          <li><a href="index.html#testimonios">Testimonios</a></li>
+          <li><a href="index.html#historia">Sobre mí</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="catalog-hero" aria-labelledby="catalog-title">
+      <div class="container catalog-hero-grid">
+        <div class="editorial-stack">
+          <h1 id="catalog-title" data-reveal>Obra y formación</h1>
+          <p class="hero-lead" data-reveal>Libros, series en audio y guiones prácticos desarrollados por Roberto Pérez para construir equipos sólidos en Network Marketing. Todos los productos digitales publicados conservan su garantía original de 60 días (escribiendo a servicio@robertoperez.com).</p>
+          <div data-reveal>
+            <a class="btn btn-primary" href="#catalog-list-title">Explorar catálogo completo</a>
+          </div>
+        </div>
+        <div class="media-frame ratio-4-3" data-reveal>
+          <img src="assets/img/taller-libro-asistentes.webp" srcset="assets/img/taller-libro-asistentes-640.webp 640w, assets/img/taller-libro-asistentes.webp 960w" sizes="(max-width: 860px) 100vw, 44vw" width="960" height="720" alt="Participantes en seminario sosteniendo el libro de Roberto Pérez" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="catalog-list-title">
+      <div class="container">
+        <h2 id="catalog-list-title" class="sr-only">Listado de publicaciones y programas</h2>
+        <div class="catalog-list">
+
+          <article class="catalog-item" data-reveal>
+            <div class="catalog-thumb">
+              <img src="assets/img/libro-multinivel-3d.webp" width="593" height="786" alt="MULTINIVEL Cómo Prospectar y Duplicar Masivamente" loading="lazy">
+            </div>
+            <div class="catalog-body">
+              <h3>Cómo prospectar y duplicar</h3>
+              <p><strong>MULTINIVEL — Cómo Prospectar y Duplicar Masivamente (Las Nueve Leyes)</strong></p>
+              <p class="body-muted">Sistema completo de duplicación paso a paso: prospección irresistible, presentaciones cortas de alto cierre, manejo de objeciones, eventos en hoteles, liderazgo y expansión en redes sociales.</p>
+              <div class="book-actions">
+                <a class="btn btn-primary" href="https://www.amazon.com/gp/product/0983304459/" target="_blank" rel="noopener">Comprar impreso (Amazon)</a>
+                <a class="btn btn-secondary" href="https://www.amazon.com/Multinivel-Prospectar-Duplicar-Masivamente-Leyes-ebook/dp/B013ASY0CM/" target="_blank" rel="noopener">Edición Kindle</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="catalog-item" data-reveal>
+            <div class="catalog-thumb">
+              <img src="assets/img/prod-17-audios.webp" width="250" height="196" alt="Los 17 Audios Millonarios del Multinivel" loading="lazy">
+            </div>
+            <div class="catalog-body">
+              <h3>Los 17 Audios Millonarios</h3>
+              <p class="body-muted">Serie integral en audio grabada en español para líderes de Network Marketing y venta directa: bases de la duplicación masiva, atracción de prospectos calificados, eventos, dinámicas emocionales y cultura de red.</p>
+              <div>
+                <a class="btn btn-secondary" href="https://www.audiosmillonarios.com/audios/" target="_blank" rel="noopener">Ver detalles del programa</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="catalog-item" data-reveal>
+            <div class="catalog-thumb">
+              <img src="assets/img/prod-codigo-honor.webp" width="893" height="650" alt="El Código de Honor para Red de Mercadeo" loading="lazy">
+            </div>
+            <div class="catalog-body">
+              <h3>El Código de Honor</h3>
+              <p class="catalog-price">Precio de lista publicado: US$40.00 · Especial: US$27.00 (MP3)</p>
+              <p class="body-muted">Dos horas de audio grabado en vivo con 21 ideas prácticas para redactar, implementar y sostener el código de conducta que protege la unidad y ética de una red en momentos de presión.</p>
+              <div>
+                <a class="btn btn-secondary" href="https://ej418.infusionsoft.com/app/orderForms/El-C%C3%B3digo-de-Honor" target="_blank" rel="noopener">Adquirir en tienda oficial</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="catalog-item" data-reveal>
+            <div class="catalog-thumb">
+              <img src="assets/img/prod-arranque-explosivo.webp" width="393" height="538" alt="Plan de Arranque Explosivo en Multinivel 30 a 90 Días" loading="lazy">
+            </div>
+            <div class="catalog-body">
+              <h3>Plan de Arranque Explosivo</h3>
+              <p class="catalog-price">30 a 90 Días · Lista: US$40.00 · Especial: US$27.00 (MP3)</p>
+              <p class="body-muted">Guía paso a paso para lanzar o relanzar un negocio multinivel con ritmo medible y capacitar a nuevos ingresos desde sus primeras semanas.</p>
+              <div>
+                <a class="btn btn-secondary" href="https://ej418.infusionsoft.com/app/orderForms/Plan-de-Arranque-Explosivo-en-Multinivel-%E2%80%93-30-a-90-D%C3%ADas" target="_blank" rel="noopener">Adquirir en tienda oficial</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="catalog-item" data-reveal>
+            <div class="catalog-thumb">
+              <img src="assets/img/prod-celebridad.webp" width="1355" height="1248" alt="Cómo Convertirte en Una Celebridad en Multinivel" loading="lazy">
+            </div>
+            <div class="catalog-body">
+              <h3>Celebridad en Multinivel</h3>
+              <p class="catalog-price">Cómo Convertirte en Una Celebridad · Lista: US$40.00 · Especial: US$27.00 (MP3)</p>
+              <p class="body-muted">Dos audios en vivo sobre posicionamiento, diferenciación y construcción de confianza para atraer prospectos y líderes hacia tu marca personal.</p>
+              <div>
+                <a class="btn btn-secondary" href="https://ej418.infusionsoft.com/app/orderForms/C%C3%B3mo-Convertirte-en-Una-Celebridad-en-Multinivel" target="_blank" rel="noopener">Adquirir en tienda oficial</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="catalog-item" data-reveal>
+            <div class="catalog-thumb">
+              <img src="assets/img/prod-como-matar.webp" width="300" height="300" alt="Cómo Matar el Negocio de Multinivel" loading="lazy">
+            </div>
+            <div class="catalog-body">
+              <h3>Cómo Matar el Negocio</h3>
+              <p class="catalog-price">Principios de integridad · Lista: US$40.00 · Especial: US$27.00 (MP3)</p>
+              <p class="body-muted">Principios de integridad en red de mercadeo: cómo prevenir errores internos, manejar conflictos entre asociados y evitar el cruce de líneas.</p>
+              <div>
+                <a class="btn btn-secondary" href="https://ej418.infusionsoft.com/app/orderForms/C%C3%B3mo-Matar-el-Negocio-de-Multinivel" target="_blank" rel="noopener">Adquirir en tienda oficial</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="catalog-item" data-reveal>
+            <div class="catalog-thumb">
+              <img src="assets/img/prod-razones-red.webp" width="400" height="390" alt="Razones por que la Red Crece y se Cae" loading="lazy">
+            </div>
+            <div class="catalog-body">
+              <h3>Por qué la Red Crece y se Cae</h3>
+              <p class="catalog-price">Precio de lista publicado: US$40.00 · Especial: US$27.00 (MP3)</p>
+              <p class="body-muted">Dos audios de 60 minutos sobre las cinco destrezas básicas del equipo, cómo evitar la dependencia de la reunión central y cómo sostener la cultura de crecimiento.</p>
+              <div>
+                <a class="btn btn-secondary" href="https://ej418.infusionsoft.com/app/orderForms/Razones-por-que-la-Red-Crece-y-se-Cae" target="_blank" rel="noopener">Adquirir en tienda oficial</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="catalog-item" data-reveal>
+            <div class="catalog-thumb">
+              <img src="assets/img/prod-escritos.webp" width="200" height="200" alt="Los Escritos Millonarios de las Redes Sociales para Multinivel" loading="lazy">
+            </div>
+            <div class="catalog-body">
+              <h3>Escritos de Redes Sociales</h3>
+              <p class="catalog-price">Los Escritos Millonarios · Lista: US$19.95 · Especial: US$12.97</p>
+              <p class="body-muted">Seis guiones cortos y duplicables para iniciar conversaciones efectivas en redes sociales sin hacer spam.</p>
+              <div>
+                <a class="btn btn-secondary" href="https://ej418.infusionsoft.com/app/orderForms/Los-Escritos-Millonarios-de-las-Redes-Sociales-para-Multinivel" target="_blank" rel="noopener">Adquirir en tienda oficial</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="catalog-item" data-reveal>
+            <div class="catalog-thumb">
+              <img src="assets/img/prod-tu-tienes-todo.webp" width="400" height="330" alt="Tú Tienes Todo lo Necesario para Triunfar" loading="lazy">
+            </div>
+            <div class="catalog-body">
+              <h3>Mentalidad y Metas</h3>
+              <p class="catalog-price">3 títulos individuales: US$9.97 especial (60 min c/u)</p>
+              <p class="body-muted">Títulos individuales de mentalidad empresarial: <em>Tú Tienes Todo lo Necesario para Triunfar</em>, <em>La Manera Correcta de Lograr las Metas</em> y <em>Cómo Piensan los Ricos</em>.</p>
+              <div class="book-actions">
+                <a class="btn btn-secondary" href="https://ej418.infusionsoft.com/app/orderForms/T%C3%BA-Tienes-TODO-lo-Necesario-para-Triunfar" target="_blank" rel="noopener">Tú Tienes Todo</a>
+                <a class="btn btn-secondary" href="https://ej418.infusionsoft.com/app/orderForms/La-Manera-Correcta-de-Lograr-las-Metas" target="_blank" rel="noopener">Lograr las Metas</a>
+                <a class="btn btn-secondary" href="https://ej418.infusionsoft.com/app/orderForms/C%C3%B3mo-Piensan-los-Ricos" target="_blank" rel="noopener">Cómo Piensan los Ricos</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="catalog-item" data-reveal>
+            <div class="catalog-thumb">
+              <img src="assets/img/prod-metas.webp" width="400" height="386" alt="Universidad Profesionales en Red y Las 9 Leyes" loading="lazy">
+            </div>
+            <div class="catalog-body">
+              <h3>Las 9 Leyes y Universidad</h3>
+              <p class="body-muted">Sistema formativo histórico coautorado junto a Kerensa Luciano (<em>Las 9 Leyes para la Libertad Financiera en Red de Mercadeo</em>) y membresía de formación continua en video y audio.</p>
+              <div class="book-actions">
+                <a class="btn btn-primary" href="https://clubprofesionalesenred.com/" target="_blank" rel="noopener">Ir a Club Profesionales en Red</a>
+                <a class="btn btn-secondary" href="index.html#contacto">Consultar compras corporativas</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">ROBERTO PÉREZ</div>
+          <p class="footer-muted">Conferencista internacional, consultor estratégico empresarial, autor y mentor en Network Marketing.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Navegación</h3>
+          <ul class="footer-links">
+            <li><a href="index.html#inicio">Inicio</a></li>
+            <li><a href="index.html#dimensiones">Conferencias</a></li>
+            <li><a href="index.html#asesoria">Asesoría empresarial</a></li>
+            <li><a href="index.html#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Canales oficiales</h3>
+          <ul class="footer-links">
+            <li><a href="https://www.facebook.com/RobertoPerezMLM" target="_blank" rel="noopener">Facebook oficial</a></li>
+            <li><a href="https://youtube.com/multinivelaldia" target="_blank" rel="noopener">YouTube · Multinivel al Día</a></li>
+            <li><a href="https://www.robertoperez.com/misproductos/" target="_blank" rel="noopener">Catálogo original en robertoperez.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Roberto Pérez · robertoperez.com</span>
+        <span>Soporte de productos: servicio@robertoperez.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>
