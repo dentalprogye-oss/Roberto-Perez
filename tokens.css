@@ -66,13 +66,13 @@
   --accent: #D2AE63;
   --accent-bright: #DFBE76;
   --accent-2: #8F6F36;
-  --accent-text: #755723;
+  --accent-text: #3D2B0D;
   --accent-ink: #111317;
 
   --border-subtle: rgba(17, 19, 23, 0.14);
   --border-accent: rgba(143, 111, 54, 0.55);
-  --hero-scrim-start: rgba(245, 243, 238, 0.88);
-  --hero-scrim-mid: rgba(245, 243, 238, 0.44);
+  --hero-scrim-start: rgba(245, 243, 238, 0.94);
+  --hero-scrim-mid: rgba(245, 243, 238, 0.48);
   --hero-scrim-end: rgba(245, 243, 238, 0.36);
   --stage-glow: rgba(210, 174, 99, 0.30);
 }

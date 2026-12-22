@@ -432,9 +432,9 @@ textarea {
 }
 
 .hero-kicker {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -1037,10 +1037,18 @@ textarea {
   color: #D1CBC0;
 }
 
-.panorama-copy .btn-secondary {
+.panorama-copy .btn-secondary,
+[data-theme="light"] .panorama-copy .btn-secondary {
+  background-color: rgba(10, 11, 14, 0.82);
   color: #F5F3EE;
-  border-color: rgba(210, 174, 99, 0.6);
+  border-color: #D2AE63;
   width: fit-content;
+}
+
+.panorama-copy .btn-secondary:hover,
+[data-theme="light"] .panorama-copy .btn-secondary:hover {
+  background-color: #D2AE63;
+  color: #0A0B0E;
 }
 
 .international-gallery-wrap {
