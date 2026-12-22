@@ -238,7 +238,7 @@ textarea {
 .nav-desktop {
   display: flex;
   align-items: center;
-  gap: clamp(0.85rem, 1.8vw, 1.85rem);
+  gap: clamp(0.75rem, 1.5vw, 1.65rem);
 }
 
 .nav-desktop a {
