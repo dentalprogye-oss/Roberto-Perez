@@ -6,19 +6,19 @@
 
   function syncThemeUI(theme) {
     html.setAttribute('data-theme', theme);
-    if (themeBtn) themeBtn.setAttribute('aria-pressed', String(theme === 'light'));
-    if (themeLabel) themeLabel.textContent = theme === 'light' ? 'Oscuro' : 'Claro';
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#F5F3EE' : '#0A0B0E');
+    if (themeBtn) themeBtn.setAttribute('aria-pressed', String(theme === 'dark'));
+    if (themeLabel) themeLabel.textContent = theme === 'dark' ? 'Claro' : 'Oscuro';
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0A0B0E' : '#F5F3EE');
   }
 
-  syncThemeUI(html.getAttribute('data-theme') || 'dark');
+  syncThemeUI(html.getAttribute('data-theme') || 'light');
 
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
       const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       syncThemeUI(next);
       try {
-        localStorage.setItem('rp-theme', next);
+        localStorage.setItem('rp-theme-v2', next);
       } catch {}
     });
   }
@@ -56,7 +56,7 @@
       format: 'Consultoría directiva · Estructuración inicial',
       summary: 'Sesiones estratégicas con propietarios y equipo directivo para definir plan de compensación, hoja de ruta de lanzamiento y sistema educativo base antes de abrir mercado.',
       serviceValue: 'Asesoría empresarial (empresa en inicio)',
-      ctaText: 'Solicitar propuesta para empresa en inicio',
+      ctaText: 'Solicitar propuesta de asesoría ›',
       bullets: [
         'Diseño y estructuración de planes de compensación sostenibles.',
         'Definición del sistema de arranque rápido (30 a 90 días) para primeros distribuidores.',
@@ -67,7 +67,7 @@
       format: 'Consultoría directiva · Diagnóstico y fortalecimiento',
       summary: 'Acompañamiento para compañías en operación que necesitan auditar su modelo comercial, reactivar la retención y profesionalizar la formación de su campo.',
       serviceValue: 'Asesoría empresarial (compañía en operación)',
-      ctaText: 'Solicitar diagnóstico empresarial',
+      ctaText: 'Solicitar diagnóstico empresarial ›',
       bullets: [
         'Análisis de planes vigentes, cuellos de botella y cultura de duplicación.',
         'Estructuración de itinerarios de eventos regionales y convenciones.',
@@ -78,7 +78,7 @@
       format: 'Keynote o seminario presencial · 90 min a 2 días',
       summary: 'Intervención de alto impacto para convenciones corporativas o eventos genéricos de líderes, orientada a instalar destrezas medibles de prospección, cierre y duplicación.',
       serviceValue: 'Conferencia o convención',
-      ctaText: 'Consultar disponibilidad para convención',
+      ctaText: 'Consultar disponibilidad para convención ›',
       bullets: [
         'Prospección irresistible en mercado caliente y frío y presentaciones en un minuto.',
         'Cómo crear la Escalera de la Duplicación y eventos con aprobación social.',
@@ -89,7 +89,7 @@
       format: 'Taller intensivo de 2 días · Oratoria de tarima',
       summary: 'Entrenamiento especializado para líderes y capacitadores que desean dominar el escenario, estructurar presentaciones persuasivas y mover audiencias con autoridad.',
       serviceValue: 'Taller de oratoria para líderes',
-      ctaText: 'Solicitar taller de oratoria',
+      ctaText: 'Solicitar taller de oratoria ›',
       bullets: [
         'Dominio escénico, congruencia corporal y conexión emocional con el auditorio.',
         'Estructura de charlas que educan, confrontan con elegancia y llaman a la acción.',
@@ -131,7 +131,7 @@
     });
   }
 
-  // Filtro por países confirmados (solo ciudades y países documentados)
+  // Filtro por países confirmados
   const countries = {
     todos: {
       title: 'Presencia documentada en 9 países',
@@ -190,7 +190,7 @@
     });
   });
 
-  // Lector de testimonios verificados (archivo robertoperez.com)
+  // Carrusel automático de testimonios verificados (archivo robertoperez.com)
   const quotes = [
     {
       text: '«Escogí a Roberto como mi mentor por su voluntad de servicio y profesionalismo. A través de su mentoría transmite su conocimiento y experiencia, lo cual es muy importante para quienes estamos enfocados en construir una red de mercadeo sólida, consistente y exitosa.»',
@@ -220,36 +220,129 @@
   ];
 
   let activeQuote = 0;
+  let carouselTimer = null;
+  let carouselPaused = false;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const carouselEl = document.getElementById('testimonial-carousel');
+  const stageEl = document.getElementById('testimonial-stage');
   const quoteTextEl = document.getElementById('testimonial-quote');
   const quoteAuthorEl = document.getElementById('testimonial-author');
   const quoteOriginEl = document.getElementById('testimonial-origin');
-  const quoteTabs = document.querySelectorAll('[data-quote]');
+  const quoteDots = document.querySelectorAll('.carousel-dot[data-quote]');
 
-  function renderQuote(idx) {
+  function applyQuoteContent(idx) {
     activeQuote = (idx + quotes.length) % quotes.length;
     const item = quotes[activeQuote];
     if (quoteTextEl) quoteTextEl.textContent = item.text;
     if (quoteAuthorEl) quoteAuthorEl.textContent = item.author;
     if (quoteOriginEl) quoteOriginEl.textContent = item.origin;
-    quoteTabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === activeQuote)));
+    quoteDots.forEach((dot, i) => dot.setAttribute('aria-selected', String(i === activeQuote)));
   }
 
-  quoteTabs.forEach((tab) => {
-    tab.addEventListener('click', () => renderQuote(Number(tab.getAttribute('data-quote'))));
+  function renderQuote(idx, animate = true) {
+    if (!stageEl || !animate || reduceMotion) {
+      applyQuoteContent(idx);
+      return;
+    }
+    stageEl.classList.add('is-switching');
+    setTimeout(() => {
+      applyQuoteContent(idx);
+      stageEl.classList.remove('is-switching');
+    }, 180);
+  }
+
+  function startCarousel() {
+    if (reduceMotion || !carouselEl) return;
+    stopCarousel();
+    carouselTimer = setInterval(() => {
+      if (!carouselPaused) renderQuote(activeQuote + 1, true);
+    }, 6500);
+  }
+
+  function stopCarousel() {
+    if (carouselTimer) {
+      clearInterval(carouselTimer);
+      carouselTimer = null;
+    }
+  }
+
+  if (carouselEl) {
+    carouselEl.addEventListener('mouseenter', () => { carouselPaused = true; });
+    carouselEl.addEventListener('mouseleave', () => { carouselPaused = false; });
+    carouselEl.addEventListener('focusin', () => { carouselPaused = true; });
+    carouselEl.addEventListener('focusout', () => { carouselPaused = false; });
+    startCarousel();
+  }
+
+  quoteDots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      renderQuote(Number(dot.getAttribute('data-quote')), true);
+      startCarousel();
+    });
   });
 
   const prevQuote = document.getElementById('quote-prev');
   const nextQuote = document.getElementById('quote-next');
-  if (prevQuote) prevQuote.addEventListener('click', () => renderQuote(activeQuote - 1));
-  if (nextQuote) nextQuote.addEventListener('click', () => renderQuote(activeQuote + 1));
+  if (prevQuote) {
+    prevQuote.addEventListener('click', () => {
+      renderQuote(activeQuote - 1, true);
+      startCarousel();
+    });
+  }
+  if (nextQuote) {
+    nextQuote.addEventListener('click', () => {
+      renderQuote(activeQuote + 1, true);
+      startCarousel();
+    });
+  }
 
-  // Formulario funcional de contratación y contacto
+  // Formulario funcional de contratación y contacto con validación telefónica y soporte Cloudflare / fallback
   const form = document.getElementById('booking-form');
   if (form) {
     const submitBtn = document.getElementById('submit-btn');
     const statusBox = document.getElementById('form-status');
+    const statusTitle = document.getElementById('status-title');
+    const statusDesc = document.getElementById('status-desc');
     const mailtoLink = document.getElementById('mailto-dispatch');
     const waLink = document.getElementById('whatsapp-dispatch');
+    const phoneInput = document.getElementById('f-phone');
+    const phoneErr = document.getElementById('err-phone');
+
+    function validatePhoneValue(raw) {
+      const val = raw.trim();
+      if (!val) return { ok: true, msg: '' };
+      if (!/^\+?[\d\s().-]+$/.test(val)) {
+        return { ok: false, msg: 'Use solo números, espacios, paréntesis, guiones y "+" opcional al inicio.' };
+      }
+      if (val.indexOf('+', 1) !== -1) {
+        return { ok: false, msg: 'El signo "+" solo puede ir al inicio del código de país.' };
+      }
+      const digits = val.replace(/\D/g, '');
+      if (digits.length < 7 || digits.length > 15) {
+        return { ok: false, msg: 'Ingrese un número válido de 7 a 15 dígitos con código de país (ej. +52 55 1234 5678).' };
+      }
+      if (/^(\d)\1+$/.test(digits)) {
+        return { ok: false, msg: 'Ingrese un número telefónico válido.' };
+      }
+      return { ok: true, msg: '' };
+    }
+
+    if (phoneInput) {
+      phoneInput.addEventListener('input', () => {
+        const cleaned = phoneInput.value.replace(/[^\d+\s().-]/g, '');
+        if (cleaned !== phoneInput.value) phoneInput.value = cleaned;
+        if (phoneErr && phoneErr.textContent) {
+          const check = validatePhoneValue(phoneInput.value);
+          if (check.ok) phoneErr.textContent = '';
+        }
+      });
+
+      phoneInput.addEventListener('blur', () => {
+        if (!phoneErr) return;
+        const check = validatePhoneValue(phoneInput.value);
+        phoneErr.textContent = check.ok ? '' : check.msg;
+      });
+    }
 
     const validators = [
       { id: 'f-name', err: 'err-name', check: (v) => v.trim().length >= 2, msg: 'Ingrese su nombre completo.' },
@@ -259,7 +352,7 @@
       { id: 'f-message', err: 'err-message', check: (v) => v.trim().length >= 10, msg: 'Describa brevemente su evento o consulta (mín. 10 caracteres).' }
     ];
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       let firstInvalid = null;
       let valid = true;
@@ -276,6 +369,15 @@
         }
       });
 
+      if (phoneInput && phoneErr) {
+        const phoneCheck = validatePhoneValue(phoneInput.value);
+        phoneErr.textContent = phoneCheck.ok ? '' : phoneCheck.msg;
+        if (!phoneCheck.ok) {
+          valid = false;
+          if (!firstInvalid) firstInvalid = phoneInput;
+        }
+      }
+
       if (!valid) {
         if (firstInvalid) firstInvalid.focus();
         return;
@@ -286,7 +388,7 @@
       const country = document.getElementById('f-country').value.trim();
       const email = document.getElementById('f-email').value.trim();
       const service = document.getElementById('f-service').value;
-      const phone = document.getElementById('f-phone').value.trim();
+      const phone = phoneInput ? phoneInput.value.trim() : '';
       const message = document.getElementById('f-message').value.trim();
 
       if (submitBtn) {
@@ -310,26 +412,48 @@
       if (mailtoLink) mailtoLink.href = mailtoHref;
       if (waLink) waLink.href = waHref;
 
-      setTimeout(() => {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Solicitar información y disponibilidad';
+      let sentDirectly = false;
+      try {
+        const resp = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, organization: org, country, email, service, phone, message })
+        });
+        if (resp.ok) {
+          const data = await resp.json().catch(() => ({}));
+          if (data.sent) sentDirectly = true;
         }
-        if (statusBox) {
-          statusBox.hidden = false;
-          statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } catch {
+        // Entorno local sin Pages Function o sin conexión
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Solicitar información y disponibilidad ›';
+      }
+
+      if (statusBox) {
+        if (sentDirectly) {
+          if (statusTitle) statusTitle.textContent = 'Solicitud enviada a servicio@robertoperez.com';
+          if (statusDesc) statusDesc.textContent = 'Hemos recibido su mensaje directamente. Si desea agilizar la coordinación, también puede escribir por WhatsApp.';
+          if (mailtoLink) mailtoLink.hidden = true;
+          form.reset();
+        } else {
+          if (statusTitle) statusTitle.textContent = 'Solicitud preparada correctamente';
+          if (statusDesc) statusDesc.textContent = 'Confirme el envío directo desde su cliente de correo o envíelo en un toque por WhatsApp a la oficina de Roberto Pérez.';
+          if (mailtoLink) mailtoLink.hidden = false;
         }
-      }, 260);
+        statusBox.hidden = false;
+        statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     });
   }
 
-  // Animaciones editoriales sutiles con GSAP + ScrollTrigger (respetando prefers-reduced-motion)
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Animaciones editoriales sutiles con GSAP + ScrollTrigger
   window.addEventListener('DOMContentLoaded', () => {
     if (reduceMotion || !window.gsap || !window.ScrollTrigger) return;
     gsap.registerPlugin(ScrollTrigger);
 
-    // Entrada inmediata del Hero (sin ocultar por completo en SSR/no-JS)
     const heroEls = document.querySelectorAll('.hero [data-reveal]');
     gsap.from(heroEls, {
       y: 22,
@@ -340,7 +464,6 @@
       clearProps: 'transform,opacity'
     });
 
-    // Revelado discreto de secciones al desplazarse
     document.querySelectorAll('main section:not(.hero) [data-reveal]').forEach((el) => {
       gsap.from(el, {
         y: 20,

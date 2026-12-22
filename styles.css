@@ -185,7 +185,7 @@ textarea {
 }
 
 [data-theme="light"] .link-gold {
-  color: var(--accent-2);
+  color: var(--accent-text);
 }
 
 .link-gold:hover {
@@ -258,7 +258,7 @@ textarea {
 
 [data-theme="light"] .nav-desktop a:hover,
 [data-theme="light"] .nav-desktop a[aria-current="page"] {
-  color: var(--accent-2);
+  color: var(--accent-text);
 }
 
 .header-controls {
@@ -394,7 +394,8 @@ textarea {
 }
 
 [data-theme="light"] .hero-video {
-  opacity: 0.22;
+  opacity: 0.48;
+  filter: contrast(1.24) brightness(0.68) saturate(0.84);
 }
 
 .hero-scrim {
@@ -445,7 +446,7 @@ textarea {
 }
 
 [data-theme="light"] .hero-kicker {
-  color: var(--accent-2);
+  color: var(--accent-text);
 }
 
 .hero-title-wrap {
@@ -583,7 +584,7 @@ textarea {
 }
 
 [data-theme="light"] .stat-accent {
-  color: var(--accent-2);
+  color: var(--accent-text);
 }
 
 .stat-label {
@@ -858,7 +859,7 @@ textarea {
 }
 
 [data-theme="light"] .planner-format {
-  color: var(--accent-2);
+  color: var(--accent-text);
 }
 
 @media (max-width: 940px) {
@@ -1179,6 +1180,17 @@ textarea {
   gap: 1.35rem;
 }
 
+.testimonial-stage {
+  display: grid;
+  gap: 1.25rem;
+  transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out);
+}
+
+.testimonial-stage.is-switching {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
 .testimonial-quote {
   font-family: var(--font-display);
   font-style: italic;
@@ -1199,7 +1211,7 @@ textarea {
 }
 
 [data-theme="light"] .testimonial-author {
-  color: var(--accent-2);
+  color: var(--accent-text);
 }
 
 .testimonial-origin {
@@ -1217,10 +1229,26 @@ textarea {
   border-top: 1px solid var(--border-subtle);
 }
 
-.testimonial-tabs {
+.carousel-dots {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.carousel-dot {
+  width: 28px;
+  height: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background-color: var(--border-subtle);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), width var(--dur-fast) var(--ease-out);
+}
+
+.carousel-dot[aria-selected="true"] {
+  width: 42px;
+  background-color: var(--accent);
 }
 
 .testimonial-nav {
@@ -1314,7 +1342,11 @@ textarea {
   gap: 1.15rem;
 }
 
-.booking-callout-panel h2,
+.booking-callout-panel h2 {
+  color: #111317;
+  font-size: clamp(1.75rem, 2.35vw, 2.25rem);
+}
+
 .booking-callout-panel p {
   color: #111317;
 }
@@ -1520,7 +1552,7 @@ textarea {
 }
 
 [data-theme="light"] .catalog-price {
-  color: var(--accent-2);
+  color: var(--accent-text);
 }
 
 @media (max-width: 860px) {

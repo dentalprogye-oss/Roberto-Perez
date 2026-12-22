@@ -10,8 +10,8 @@ Fuentes de verdad: `robertoperez.com`, `quien-es-roberto-perez-2/`, `lo-que-te-c
 - **CTA principal**: Contratar una conferencia (`#contacto`)
 - **Enlace secundario**: Conocer su historia (`#historia`)
 
-## 02 · Trayectoria y Autoridad (cifras de biografía publicada, sujetas a confirmación actual)
-- `+29` Años de experiencia ininterrumpida en Network Marketing
+## 02 · Trayectoria y Autoridad (cifras actualizadas con el cliente y biografía)
+- `+30` Años de experiencia ininterrumpida en Network Marketing (actualizado a solicitud del cliente)
 - `+3,000` Presentaciones presenciales realizadas
 - `+10,000` Horas de formación sobre escenarios (actualizado a solicitud del cliente)
 - `+15` Países con seminarios y convenciones impartidas
