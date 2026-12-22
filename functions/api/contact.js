@@ -77,18 +77,82 @@ export async function onRequestPost(context) {
     </div>
   `;
 
-  // Ruta 1: Cloudflare Email Sending binding (requiere dominio verificado en Cloudflare)
-  if (env.SEND_EMAIL && typeof env.SEND_EMAIL.send === 'function') {
-    const fromEmail = env.FROM_EMAIL || 'contacto@robertoperez.com';
-    await env.SEND_EMAIL.send({
-      from: { email: fromEmail, name: 'Sitio Web Roberto Pérez' },
-      to: RECIPIENT,
-      replyTo: email,
-      subject,
-      text: textBody,
-      html: htmlBody
+  const fromEmail = env.FROM_EMAIL || 'contacto@envios.robertoperez.com';
+
+  // Ruta 1A: Service Binding hacia el Worker roberto-perez-mailer (Cloudflare Email Sending)
+  if (env.MAILER && typeof env.MAILER.fetch === 'function') {
+    const mailerResp = await env.MAILER.fetch('https://mailer.internal/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fromEmail,
+        fromName: 'Sitio Web Roberto Pérez',
+        to: RECIPIENT,
+        replyTo: email,
+        subject,
+        text: textBody,
+        html: htmlBody
+      })
     });
-    return Response.json({ sent: true, provider: 'cloudflare-email' });
+
+    const mailerData = await mailerResp.json().catch(() => ({}));
+    if (mailerResp.ok && mailerData.ok) {
+      return Response.json({
+        sent: true,
+        provider: 'cloudflare-email',
+        messageId: mailerData.messageId || null
+      });
+    }
+
+    if (mailerData.pendingVerification) {
+      return Response.json(
+        {
+          sent: false,
+          reason: 'recipient_verification_pending',
+          detail: mailerData.error || 'Destination address verification pending'
+        },
+        { status: 409 }
+      );
+    }
+
+    return Response.json(
+      {
+        sent: false,
+        error: 'No se pudo entregar el correo mediante Cloudflare Email Sending.',
+        detail: mailerData.error || null
+      },
+      { status: 502 }
+    );
+  }
+
+  // Ruta 1B: Cloudflare Email Sending binding directo (si estuviera conectado directamente)
+  if (env.SEND_EMAIL && typeof env.SEND_EMAIL.send === 'function') {
+    try {
+      const res = await env.SEND_EMAIL.send({
+        from: { email: fromEmail, name: 'Sitio Web Roberto Pérez' },
+        to: RECIPIENT,
+        replyTo: email,
+        subject,
+        text: textBody,
+        html: htmlBody
+      });
+      return Response.json({
+        sent: true,
+        provider: 'cloudflare-email',
+        messageId: res?.messageId || null
+      });
+    } catch (err) {
+      const msg = err?.message || String(err);
+      const isPending = /not.?verif|pending|restricted/i.test(`${err?.code || ''} ${msg}`);
+      return Response.json(
+        {
+          sent: false,
+          reason: isPending ? 'recipient_verification_pending' : 'cloudflare_email_error',
+          detail: msg
+        },
+        { status: isPending ? 409 : 502 }
+      );
+    }
   }
 
   // Ruta 2: Resend API (recomendado si el dominio aún no está en Cloudflare Email Sending)

@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "roberto-perez",
+  "pages_build_output_dir": ".",
+  "compatibility_date": "2026-12-22",
+  "vars": {
+    "FROM_EMAIL": "contacto@envios.robertoperez.com"
+  },
+  "services": [
+    {
+      "binding": "MAILER",
+      "service": "roberto-perez-mailer"
+    }
+  ]
+}
